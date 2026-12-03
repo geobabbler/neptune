@@ -19,10 +19,14 @@ test('selects a published briefing using the Eastern editorial date', async t =>
   assert.deepEqual(await getLatestBriefingLink(dir, new Date('2026-12-04T04:59:00Z')), {
     href: '/briefings/geofeeds-briefing-2026-12-03.md',
     label: 'Today’s briefing',
+    filename: 'geofeeds-briefing-2026-12-03.md',
+    dateStr: '2026-12-03',
   });
   assert.deepEqual(await getLatestBriefingLink(dir, new Date('2026-12-04T05:00:00Z')), {
     href: '/briefings/geofeeds-briefing-2026-12-03.md',
     label: 'Latest briefing',
+    filename: 'geofeeds-briefing-2026-12-03.md',
+    dateStr: '2026-12-03',
   });
   assert.equal(await getLatestBriefingLink(dir, new Date('2026-12-01T12:00:00Z')), null);
   assert.equal(await getLatestBriefingLink(path.join(dir, 'missing')), null);

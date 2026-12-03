@@ -22,6 +22,7 @@ const {
 const { buildServiceMetadata } = require('./lib/service-metadata');
 const { prepareFeedViewItem } = require('./lib/feed-view');
 const { getLatestBriefingLink } = require('./lib/briefing-link');
+const { extractBriefingTopics, formatBriefingDate, groupBriefingsByMonth } = require('./lib/briefing-preview');
 
 // MCP Server imports
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
@@ -235,7 +236,23 @@ async function getMastheadData(currentPath) {
 
 async function getFeedViewData(rssFeed) {
   const [items, masthead] = await Promise.all([renderFeeds(rssFeed), getMastheadData('/view')]);
-  return { items, ...masthead };
+  const { briefingLink } = masthead;
+  let featuredBriefing = null;
+  if (briefingLink) {
+    let topics = [];
+    try {
+      const markdown = await fs.promises.readFile(path.join(briefingsDir, briefingLink.filename), 'utf8');
+      topics = extractBriefingTopics(markdown);
+    } catch (error) {
+      console.warn('Could not load featured briefing topics:', error.message);
+    }
+    featuredBriefing = {
+      ...briefingLink,
+      dateLabel: formatBriefingDate(briefingLink.dateStr),
+      topics,
+    };
+  }
+  return { items, featuredBriefing, ...masthead };
 }
 
 // Main aggregation function
@@ -587,17 +604,19 @@ app.get('/list', async (req, res) => {
 });
 
 // Briefings list - reads files from briefings folder, extracts document title from first # heading
-const getBriefingsList = async () => {
+const getBriefingsList = async ({ includeTopics = false } = {}) => {
   if (!fs.existsSync(briefingsDir)) return [];
   const files = fs.readdirSync(briefingsDir).filter((f) => f.endsWith('.md'));
   const briefings = [];
   for (const file of files) {
     const filePath = path.join(briefingsDir, file);
     let title = file;
+    let topics = [];
     try {
       const content = fs.readFileSync(filePath, 'utf8');
       const match = content.match(/^#\s+(.+)$/m);
       if (match) title = match[1].trim();
+      if (includeTopics) topics = extractBriefingTopics(content);
     } catch {
       // fallback to filename without extension
       title = path.basename(file, '.md');
@@ -610,6 +629,7 @@ const getBriefingsList = async () => {
       filename: file,
       url: `/briefings/${encodeURIComponent(file)}`,
       dateStr,
+      ...(includeTopics ? { topics } : {}),
     });
   }
   // Sort by date descending (most recent first)
@@ -636,10 +656,14 @@ const briefingPlainFromRenderedHtml = (markdown, maxLen = 1000) => {
 
 app.get('/briefings', async (req, res) => {
   try {
-    const briefings = await getBriefingsList();
+    const briefings = await getBriefingsList({ includeTopics: true });
     const html = await ejs.renderFile(
       path.join(__dirname, 'views', 'briefings.ejs'),
-      { briefings, ...await getMastheadData('/briefings') }
+      {
+        briefingCount: briefings.length,
+        months: groupBriefingsByMonth(briefings),
+        ...await getMastheadData('/briefings'),
+      }
     );
     res.send(html);
   } catch (error) {
