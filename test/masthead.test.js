@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const cheerio = require('cheerio');
 const ejs = require('ejs');
+const { groupBriefingsByMonth } = require('../lib/briefing-preview');
 
 const briefingLink = {
   href: '/briefings/geofeeds-briefing-2026-12-03.md',
@@ -11,9 +12,11 @@ const briefingLink = {
 const expectedNav = [briefingLink.href, '/briefings', '/list', '/feed', '#add-a-feed'];
 
 const pages = [
-  ['feeds', '/view', { items: [] }, 'Latest posts'],
+  ['feeds', '/view', { featuredBriefing: null, items: [] }, 'Latest posts'],
   ['list', '/list', { feeds: [{ title: 'Test source', xmlUrl: 'https://example.com/rss' }] }, 'GeoFeeds Sources (1)'],
-  ['briefings', '/briefings', { briefings: [{ title: 'Sample briefing', url: briefingLink.href }] }, 'GeoFeeds Briefings (1)'],
+  ['briefings', '/briefings', { briefingCount: 1, months: groupBriefingsByMonth([
+    { title: 'Sample briefing', url: briefingLink.href, dateStr: '2026-12-03', topics: [] },
+  ]) }, 'GeoFeeds Briefings (1)'],
   ['briefing', briefingLink.href, { title: 'Sample briefing', html: '<h1>Sample briefing</h1>' }, 'Sample briefing'],
   ['briefing', '/briefings/geofeeds-briefing-2026-12-02.md', { title: 'Older briefing', html: '<h1>Older briefing</h1>' }, 'Older briefing'],
 ];

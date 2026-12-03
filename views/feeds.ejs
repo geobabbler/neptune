@@ -8,44 +8,59 @@
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/masthead.css">
     <link rel="stylesheet" href="/styles/feed-view.css">
+    <link rel="stylesheet" href="/styles/briefing-preview.css">
 </head>
 <body class="site-page feed-view">
     <%- include('partials/masthead') %>
-    <main class="post-list" aria-labelledby="post-list-heading">
+    <main aria-labelledby="post-list-heading">
         <h1 class="post-list-heading" id="post-list-heading">Latest posts</h1>
-        <% items.forEach(function(item) { %>
-            <article class="post-row">
-                <div class="post-copy">
-                    <div class="post-source"><%= item.source %></div>
-                    <h2 class="post-title">
-                        <% if (item.link) { %>
-                            <a href="<%= item.link %>" target="_blank" rel="noopener"><%= item.title %></a>
-                        <% } else { %>
-                            <%= item.title %>
-                        <% } %>
-                    </h2>
-                    <% if (item.author || item.date) { %>
-                        <div class="post-meta">
-                            <% if (item.author) { %><span>By <%= item.author %></span><% } %>
-                            <% if (item.author && item.date) { %><span aria-hidden="true">·</span><% } %>
-                            <% if (item.date) { %>
-                                <time datetime="<%= item.date.iso %>" title="<%= item.date.full %>" aria-label="<%= item.date.full %>"><%= item.date.label %></time>
-                            <% } %>
-                        </div>
-                    <% } %>
-                    <% if (item.excerpt) { %><p class="post-excerpt"><%= item.excerpt %></p><% } %>
-                    <% if (item.link) { %>
-                        <% const readLabel = item.source === 'Unknown source' ? 'Read original post' : `Read on ${item.source}`; %>
-                        <a class="post-read" href="<%= item.link %>" target="_blank" rel="noopener" aria-label="<%= readLabel %>: <%= item.title %>"><%= readLabel %> <span aria-hidden="true">→</span></a>
+        <% if (featuredBriefing) { %>
+            <section class="featured-briefing" aria-labelledby="featured-briefing-title">
+                <div class="featured-briefing-header">
+                    <h2 id="featured-briefing-title"><%= featuredBriefing.label %></h2>
+                    <% if (featuredBriefing.dateLabel) { %>
+                        <time datetime="<%= featuredBriefing.dateStr %>"><%= featuredBriefing.dateLabel %></time>
                     <% } %>
                 </div>
-                <% if (item.imageUrl) { %>
-                    <div class="post-thumbnail">
-                        <img src="<%= item.imageUrl %>" alt="" loading="lazy" decoding="async" />
+                <%- include('partials/briefing-topics', { topics: featuredBriefing.topics }) %>
+                <a class="featured-briefing-link" href="<%= featuredBriefing.href %>">Read the full briefing <span aria-hidden="true">→</span></a>
+            </section>
+        <% } %>
+        <div class="post-list">
+            <% items.forEach(function(item) { %>
+                <article class="post-row">
+                    <div class="post-copy">
+                        <div class="post-source"><%= item.source %></div>
+                        <h2 class="post-title">
+                            <% if (item.link) { %>
+                                <a href="<%= item.link %>" target="_blank" rel="noopener"><%= item.title %></a>
+                            <% } else { %>
+                                <%= item.title %>
+                            <% } %>
+                        </h2>
+                        <% if (item.author || item.date) { %>
+                            <div class="post-meta">
+                                <% if (item.author) { %><span>By <%= item.author %></span><% } %>
+                                <% if (item.author && item.date) { %><span aria-hidden="true">·</span><% } %>
+                                <% if (item.date) { %>
+                                    <time datetime="<%= item.date.iso %>" title="<%= item.date.full %>" aria-label="<%= item.date.full %>"><%= item.date.label %></time>
+                                <% } %>
+                            </div>
+                        <% } %>
+                        <% if (item.excerpt) { %><p class="post-excerpt"><%= item.excerpt %></p><% } %>
+                        <% if (item.link) { %>
+                            <% const readLabel = item.source === 'Unknown source' ? 'Read original post' : `Read on ${item.source}`; %>
+                            <a class="post-read" href="<%= item.link %>" target="_blank" rel="noopener" aria-label="<%= readLabel %>: <%= item.title %>"><%= readLabel %> <span aria-hidden="true">→</span></a>
+                        <% } %>
                     </div>
-                <% } %>
-            </article>
-        <% }); %>
+                    <% if (item.imageUrl) { %>
+                        <div class="post-thumbnail">
+                            <img src="<%= item.imageUrl %>" alt="" loading="lazy" decoding="async" />
+                        </div>
+                    <% } %>
+                </article>
+            <% }); %>
+        </div>
     </main>
     <footer class="site-footer">
         <%- include('partials/feed-submissions') %>

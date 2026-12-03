@@ -50,6 +50,7 @@ test('shows recent relative times and keeps exact, older dates available', () =>
 test('renders a single optional thumbnail and keeps the original link outside the excerpt', async () => {
   const html = await ejs.renderFile(path.join(__dirname, '../views/feeds.ejs'), {
     currentPath: '/view',
+    featuredBriefing: null,
     briefingLink: {
       href: '/briefings/geofeeds-briefing-2026-12-03.md',
       label: 'Today’s briefing',
@@ -83,9 +84,11 @@ test('keeps the archive link when there are no briefings to feature', async () =
   const html = await ejs.renderFile(path.join(__dirname, '../views/feeds.ejs'), {
     currentPath: '/view',
     briefingLink: null,
+    featuredBriefing: null,
     items: [],
   });
   const $ = cheerio.load(html);
   assert.equal($('.masthead-briefing').length, 0);
+  assert.equal($('.featured-briefing').length, 0);
   assert.equal($('.masthead-nav a[href="/briefings"]').text(), 'Briefing archive');
 });

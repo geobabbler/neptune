@@ -7,18 +7,42 @@
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/masthead.css">
+    <link rel="stylesheet" href="/styles/briefing-preview.css">
 </head>
 <body class="site-page">
     <%- include('partials/masthead') %>
-    <main>
-        <h1>GeoFeeds Briefings (<%= briefings.length %>)</h1>
-        <div class="feed-list">
-            <% briefings.forEach(function(briefing) { %>
-                <div class="feed-source-item">
-                    <a href="<%= briefing.url %>"><%= briefing.title %></a>
-                </div>
-            <% }); %>
-        </div>
+    <main class="briefing-archive">
+        <h1>GeoFeeds Briefings (<%= briefingCount %>)</h1>
+        <% if (months.length > 1) { %>
+            <details class="briefing-month-jump">
+                <summary>Jump to month</summary>
+                <nav aria-label="Briefing months">
+                    <% for (const month of months) { %>
+                        <a href="#<%= month.id %>"><%= month.label %></a>
+                    <% } %>
+                </nav>
+            </details>
+        <% } %>
+        <% if (!months.length) { %><p>No briefings have been published yet.</p><% } %>
+        <% for (const month of months) { %>
+            <section class="briefing-month" aria-labelledby="<%= month.id %>">
+                <h2 id="<%= month.id %>" tabindex="-1"><%= month.label %></h2>
+                <% for (const entry of month.entries) { %>
+                    <article class="briefing-archive-entry">
+                        <h3>
+                            <a href="<%= entry.url %>">
+                                <% if (entry.dateLabel) { %>
+                                    <time datetime="<%= entry.dateStr %>"><%= entry.dateLabel %></time>
+                                <% } else { %>
+                                    <%= entry.title %>
+                                <% } %>
+                            </a>
+                        </h3>
+                        <%- include('partials/briefing-topics', { topics: entry.topics }) %>
+                    </article>
+                <% } %>
+            </section>
+        <% } %>
     </main>
     <footer class="site-footer">
         <%- include('partials/feed-submissions') %>

@@ -1,0 +1,124 @@
+.featured-briefing {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border: 1px solid #ccdeda;
+    border-left: 4px solid #087269;
+    border-radius: 8px;
+    background: #f3faf8;
+    color: #142742;
+}
+
+.featured-briefing-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+}
+
+.featured-briefing-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.featured-briefing-header time {
+    color: #4d5964;
+    font-size: 0.875rem;
+}
+
+.briefing-topic-list {
+    margin: 6px 0 0;
+    padding-inline-start: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.briefing-topic-list li + li {
+    margin-top: 3px;
+}
+
+.briefing-topic-list li::marker {
+    color: #087269;
+}
+
+.featured-briefing-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 11px;
+    border-radius: 4px;
+    background: #075e56;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.featured-briefing-link:hover {
+    background: #05453f;
+    text-decoration: underline;
+}
+
+.briefing-month-jump,
+.briefing-month {
+    margin-bottom: 16px;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.briefing-month-jump summary,
+.briefing-month-jump nav {
+    padding: 10px 16px;
+}
+
+.briefing-month-jump summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.briefing-month-jump nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 0;
+}
+
+.briefing-month > h2 {
+    margin: 0;
+    padding: 10px 16px;
+    border-bottom: 1px solid #dce2e8;
+    color: #142742;
+    font-size: 1.125rem;
+    scroll-margin-top: 12px;
+}
+
+.briefing-archive-entry {
+    padding: 10px 16px;
+}
+
+.briefing-archive-entry + .briefing-archive-entry {
+    border-top: 1px solid #dce2e8;
+}
+
+.briefing-archive-entry h3 {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+.briefing-archive a {
+    color: #075e56;
+    text-underline-offset: 0.18em;
+}
+
+.featured-briefing-link:focus-visible,
+.briefing-archive :is(a, summary):focus-visible,
+.briefing-month > h2:focus {
+    outline: 2px solid #075e56;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
