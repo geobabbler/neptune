@@ -3,42 +3,53 @@
 <head>
     <title>GeoFeeds - Spatial News Aggregator</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/feed-view.css">
 </head>
-<body>
+<body class="feed-view">
     <header class="site-header">
         <img src="/images/geofeeds_header.png" alt="GeoFeeds - Spatial News Aggregator" class="header-image" />
     </header>
     <h1>Geospatial News Aggregator</h1>
     <h4>Add your feed - <a href="https://bsky.app/profile/geobabbler.bsky.social">@geobabbler</a>, <a href="https://bsky.app/profile/jamesfee.bsky.social">@jamesfee</a> or create an <a href="https://github.com/geobabbler/neptune">issue on Github</a>.</h4>
     <h5><a href="/list">List of feeds</a> | <a href="/feed">Raw RSS</a> | <a href="/briefings">Briefings</a></h5>
-    <% items.forEach(function(item) { %>
-        <div class="feed-item">
-            <div class="feed-title">
-                <a href="<%= item.link %>" target="_blank"><%= item.title %></a>
-            </div>
-            <div class="feed-meta">
-                <span class="feed-source"><%= item.source %></span>
-                <% if (item.author) { %>
-                    • <span class="feed-author">By <%= item.author %></span>
-                <% } %>
-                • <time><%= new Date(item.pubDate).toLocaleDateString('en-US', { 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                }) %></time>
-            </div>
-            <% if (item.imageUrl) { %>
-                <div class="feed-image">
-                    <img src="<%= item.imageUrl %>" alt="<%= item.title %>" loading="lazy" />
+    <main class="post-list" aria-label="Latest posts">
+        <% items.forEach(function(item) { %>
+            <article class="post-row">
+                <div class="post-copy">
+                    <div class="post-source"><%= item.source %></div>
+                    <h2 class="post-title">
+                        <% if (item.link) { %>
+                            <a href="<%= item.link %>" target="_blank" rel="noopener"><%= item.title %></a>
+                        <% } else { %>
+                            <%= item.title %>
+                        <% } %>
+                    </h2>
+                    <% if (item.author || item.date) { %>
+                        <div class="post-meta">
+                            <% if (item.author) { %><span>By <%= item.author %></span><% } %>
+                            <% if (item.author && item.date) { %><span aria-hidden="true">·</span><% } %>
+                            <% if (item.date) { %>
+                                <time datetime="<%= item.date.iso %>" title="<%= item.date.full %>" aria-label="<%= item.date.full %>"><%= item.date.label %></time>
+                            <% } %>
+                        </div>
+                    <% } %>
+                    <% if (item.excerpt) { %><p class="post-excerpt"><%= item.excerpt %></p><% } %>
+                    <% if (item.link) { %>
+                        <% const readLabel = item.source === 'Unknown source' ? 'Read original post' : `Read on ${item.source}`; %>
+                        <a class="post-read" href="<%= item.link %>" target="_blank" rel="noopener" aria-label="<%= readLabel %>: <%= item.title %>"><%= readLabel %> <span aria-hidden="true">→</span></a>
+                    <% } %>
                 </div>
-            <% } %>
-            <div class="feed-description">
-                <%- item.description %>
-            </div>
-        </div>
-    <% }); %>
+                <% if (item.imageUrl) { %>
+                    <div class="post-thumbnail">
+                        <img src="<%= item.imageUrl %>" alt="" loading="lazy" decoding="async" />
+                    </div>
+                <% } %>
+            </article>
+        <% }); %>
+    </main>
     <pre>Powered by Neptune</pre>
     <h3>In memory of <a href="https://spatiallyadjusted.com/planetgs/">Planet Geospatial</a>:  2005-2014</h3>
     <h4>Trans rights are human rights.</h4>
@@ -62,4 +73,4 @@ https://geofeeds.co -->
     <!-- End of Statcounter Code -->
     <!-- End of Statcounter Code -->
 </body>
-</html> 
+</html>
