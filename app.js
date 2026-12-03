@@ -20,6 +20,7 @@ const {
   getUniqueAggregatedItems,
 } = require('./lib/aggregation-state');
 const { buildServiceMetadata } = require('./lib/service-metadata');
+const { prepareFeedViewItem } = require('./lib/feed-view');
 
 // MCP Server imports
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
@@ -155,6 +156,7 @@ const renderFeeds = async (rssFeed) => {
   const opmlSourceByHost = await getOpmlSourceByHost();
 
   const items = result.rss.channel[0].item || [];
+  const now = Date.now();
   const feedItems = items.map((item) => {
     // Extract enclosure image URL if present
     let imageUrl = null;
@@ -200,9 +202,9 @@ const renderFeeds = async (rssFeed) => {
     
     return {
       title: item.title ? item.title[0] : 'No title',
-      description: item.description ? item.description[0] : 'No description',
-      link: item.link ? item.link[0] : '#',
-      pubDate: item.pubDate ? item.pubDate[0] : 'Unknown date',
+      description,
+      link: itemLink,
+      pubDate: item.pubDate ? item.pubDate[0] : null,
       source,
       author: item.author ? item.author[0] :
         item['dc:creator'] ? item['dc:creator'][0] : null,
@@ -212,12 +214,14 @@ const renderFeeds = async (rssFeed) => {
 
   // Sort items by publication date (newest first)
   feedItems.sort((a, b) => {
-    const dateA = new Date(a.pubDate);
-    const dateB = new Date(b.pubDate);
+    const dateA = Date.parse(a.pubDate);
+    const dateB = Date.parse(b.pubDate);
+    if (!Number.isFinite(dateA)) return Number.isFinite(dateB) ? 1 : 0;
+    if (!Number.isFinite(dateB)) return -1;
     return dateB - dateA;
   });
 
-  return feedItems;
+  return feedItems.map(item => prepareFeedViewItem(item, now));
 };
 
 // Main aggregation function

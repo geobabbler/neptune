@@ -1,0 +1,149 @@
+.feed-view .site-header {
+    margin-bottom: 8px;
+}
+
+.feed-view .header-image {
+    max-height: 144px;
+}
+
+.feed-view > h1 {
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.feed-view > h4:first-of-type,
+.feed-view > h5 {
+    margin: 6px 0 10px;
+    padding-bottom: 0;
+    border: 0;
+}
+
+.feed-view .post-list {
+    background: #fff;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+}
+
+.feed-view .post-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 16px;
+}
+
+.feed-view .post-row + .post-row {
+    border-top: 1px solid #dce2e8;
+}
+
+.feed-view .post-copy {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.feed-view .post-source {
+    color: #35516a;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.feed-view .post-title {
+    margin: 3px 0;
+    color: #192c3d;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+}
+
+.feed-view .post-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.feed-view .post-title a:hover,
+.feed-view .post-title a:focus-visible {
+    color: #155883;
+    text-decoration: underline;
+}
+
+.feed-view .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    color: #4d5964;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.feed-view .post-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 5px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+.feed-view .post-read {
+    display: inline-block;
+    margin-top: 4px;
+    color: #155883;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-underline-offset: 0.18em;
+}
+
+.feed-view .post-row a:focus-visible {
+    outline: 2px solid #155883;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.feed-view .post-thumbnail {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    flex: none;
+    inline-size: 128px;
+    block-size: 96px;
+}
+
+.feed-view .post-thumbnail img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+    body.feed-view {
+        margin: 0;
+        padding: 12px;
+    }
+
+    .feed-view .header-image {
+        max-height: 100px;
+    }
+
+    .feed-view .post-row {
+        padding: 12px;
+    }
+
+    .feed-view .post-thumbnail {
+        inline-size: 96px;
+        block-size: 72px;
+    }
+
+    .feed-view .post-excerpt {
+        -webkit-line-clamp: 3;
+    }
+}
+
+@media (max-width: 480px) {
+    .feed-view .post-thumbnail {
+        display: none;
+    }
+}
