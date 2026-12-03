@@ -102,6 +102,7 @@
     <outline text="OpenStreetMap Blog" title="OpenStreetMap Blog" description="Supporting the OpenStreetMap project" type="rss" version="RSS" htmlUrl="https://blog.openstreetmap.org" xmlUrl="https://blog.openstreetmap.org/feed/"/>
     <outline text="OpenStreetMap US" title="OpenStreetMap US" type="rss" version="RSS" htmlUrl="https://openstreetmap.us/news" xmlUrl="https://openstreetmap.us/news/feed.xml" defaultImageUrl="https://d2r0txsugik6oi.cloudfront.net/neon/resource/openstreetmap/images/header.gif"/>
     <outline text="OSGeo" title="OSGeo" description="" type="rss" version="RSS" htmlUrl="https://www.osgeo.org/" xmlUrl="https://www.osgeo.org/feed/"/>
+    <outline text="OSGeo US" title="OSGeo US" description="" type="rss" version="RSS" htmlUrl="https://us19.campaign-archive.com/feed?u=8635900ee697ecbb8a595f92d&amp;id=3a908f07c0" xmlUrl="https://us19.campaign-archive.com/feed?u=8635900ee697ecbb8a595f92d&amp;id=3a908f07c0"/>
     <outline text="Oslandia" title="Oslandia" description="" type="rss" version="RSS" htmlUrl="https://oslandia.com" xmlUrl="https://oslandia.com/en/feed"/>
     <outline text="Overture Maps Foundation" title="Overture Maps Foundation" description="" type="rss" version="RSS" htmlUrl="https://overturemaps.org/feed/" xmlUrl="https://overturemaps.org/feed/"/>
     <outline text="Paul Ramsey" title="Paul Ramsey" description="" type="rss" version="RSS" htmlUrl="http://blog.cleverelephant.ca" xmlUrl="http://blog.cleverelephant.ca/atom.xml"/>
