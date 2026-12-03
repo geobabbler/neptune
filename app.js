@@ -21,6 +21,7 @@ const {
 } = require('./lib/aggregation-state');
 const { buildServiceMetadata } = require('./lib/service-metadata');
 const { prepareFeedViewItem } = require('./lib/feed-view');
+const { getLatestBriefingLink } = require('./lib/briefing-link');
 
 // MCP Server imports
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
@@ -224,6 +225,19 @@ const renderFeeds = async (rssFeed) => {
   return feedItems.map(item => prepareFeedViewItem(item, now));
 };
 
+async function getMastheadData(currentPath) {
+  const briefingLink = await getLatestBriefingLink(briefingsDir).catch(error => {
+    console.warn('Could not resolve latest briefing for masthead:', error.message);
+    return null;
+  });
+  return { currentPath, briefingLink };
+}
+
+async function getFeedViewData(rssFeed) {
+  const [items, masthead] = await Promise.all([renderFeeds(rssFeed), getMastheadData('/view')]);
+  return { items, ...masthead };
+}
+
 // Main aggregation function
 const aggregateFeeds = async (useCache = true, lastRefreshTime = null) => {
   try {
@@ -355,10 +369,9 @@ const aggregateFeeds = async (useCache = true, lastRefreshTime = null) => {
     fs.writeFileSync(rssFile, rssFeed);
 
     // Generate HTML output based on the generated RSS feed
-    const feedItems = await renderFeeds(rssFeed);
     const html = await ejs.renderFile(
       path.join(__dirname, 'views', 'feeds.ejs'),
-      { items: feedItems }
+      await getFeedViewData(rssFeed)
     );
     const outputFile = path.join(outputDir, 'aggregated.html');
     fs.writeFileSync(outputFile, html);
@@ -506,8 +519,7 @@ app.get('/view', async (req, res) => {
     }
 
     const rssFeed = fs.readFileSync(rssFile, 'utf8');
-    const feedItems = await renderFeeds(rssFeed);
-    res.render('feeds', { items: feedItems });
+    res.render('feeds', await getFeedViewData(rssFeed));
   } catch (error) {
     console.error('Error rendering feeds:', error);
     res.status(500).send('Error rendering feeds.');
@@ -565,7 +577,7 @@ app.get('/list', async (req, res) => {
     const feeds = await getFeedList();
     const html = await ejs.renderFile(
       path.join(__dirname, 'views', 'list.ejs'),
-      { feeds }
+      { feeds, ...await getMastheadData('/list') }
     );
     res.send(html);
   } catch (error) {
@@ -627,7 +639,7 @@ app.get('/briefings', async (req, res) => {
     const briefings = await getBriefingsList();
     const html = await ejs.renderFile(
       path.join(__dirname, 'views', 'briefings.ejs'),
-      { briefings }
+      { briefings, ...await getMastheadData('/briefings') }
     );
     res.send(html);
   } catch (error) {
@@ -712,7 +724,8 @@ app.get('/briefings/:filename', async (req, res) => {
     const titleMatch = content.match(/^#\s+(.+)$/m);
     const title = titleMatch ? titleMatch[1].trim() : path.basename(filename, '.md');
     const html = marked.parse(content);
-    res.render('briefing', { title, html });
+    const masthead = await getMastheadData(`/briefings/${encodeURIComponent(filename)}`);
+    res.render('briefing', { title, html, ...masthead });
   } catch (error) {
     console.error('Error rendering briefing:', error);
     res.status(500).send('Error rendering briefing');

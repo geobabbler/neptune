@@ -1,0 +1,17 @@
+<header class="site-masthead">
+    <div class="masthead-brand">
+        <a class="masthead-logo" href="/view"<% if (currentPath === '/view') { %> aria-current="page"<% } %>>
+            <img src="/images/geofeeds-wordmark.png" width="2197" height="716" alt="GeoFeeds" />
+        </a>
+        <p class="masthead-tagline">Geospatial news from across the web</p>
+    </div>
+    <nav class="masthead-nav" aria-label="Main navigation">
+        <% if (briefingLink) { %>
+            <a class="masthead-briefing" href="<%= briefingLink.href %>"<% if (currentPath === briefingLink.href) { %> aria-current="page"<% } %>><%= briefingLink.label %></a>
+        <% } %>
+        <a href="/briefings"<% if (currentPath === '/briefings') { %> aria-current="page"<% } %>>Briefing archive</a>
+        <a href="/list"<% if (currentPath === '/list') { %> aria-current="page"<% } %>>Sources</a>
+        <a href="/feed">RSS</a>
+        <a class="masthead-utility" href="#add-a-feed">Add a feed</a>
+    </nav>
+</header>

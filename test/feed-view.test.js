@@ -49,6 +49,11 @@ test('shows recent relative times and keeps exact, older dates available', () =>
 
 test('renders a single optional thumbnail and keeps the original link outside the excerpt', async () => {
   const html = await ejs.renderFile(path.join(__dirname, '../views/feeds.ejs'), {
+    currentPath: '/view',
+    briefingLink: {
+      href: '/briefings/geofeeds-briefing-2026-12-03.md',
+      label: 'Today’s briefing',
+    },
     items: [
       prepareFeedViewItem(article, now),
       prepareFeedViewItem({ ...article, imageUrl: null, description: '', author: null, pubDate: null }, now),
@@ -65,4 +70,22 @@ test('renders a single optional thumbnail and keeps the original link outside th
   assert.equal(illustrated.find('.post-read').text(), 'Read on Maps Mania →');
   assert.equal(textOnly.find('.post-thumbnail, .post-excerpt, .post-meta').length, 0);
   assert.equal(textOnly.find('.post-read').attr('href'), article.link);
+  assert.equal($('.masthead-logo img').attr('alt'), 'GeoFeeds');
+  assert.equal($('.masthead-briefing').attr('href'), '/briefings/geofeeds-briefing-2026-12-03.md');
+  assert.equal($('.masthead-briefing').text(), 'Today’s briefing');
+  assert.deepEqual($('.masthead-nav a').slice(1).map((_, link) => $(link).attr('href')).get(), [
+    '/briefings', '/list', '/feed', '#add-a-feed',
+  ]);
+  assert.equal($('footer #add-a-feed a').length, 3);
+});
+
+test('keeps the archive link when there are no briefings to feature', async () => {
+  const html = await ejs.renderFile(path.join(__dirname, '../views/feeds.ejs'), {
+    currentPath: '/view',
+    briefingLink: null,
+    items: [],
+  });
+  const $ = cheerio.load(html);
+  assert.equal($('.masthead-briefing').length, 0);
+  assert.equal($('.masthead-nav a[href="/briefings"]').text(), 'Briefing archive');
 });

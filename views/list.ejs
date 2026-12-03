@@ -3,18 +3,26 @@
 <head>
     <title>GeoFeeds Aggregated Feed Sources</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/masthead.css">
 </head>
-<body>
-    <h1>GeoFeeds Sources (<%= feeds.length %>)</h1>
-    <div class="feed-list">
-        <% feeds.forEach(function(feed) { %>
-            <div class="feed-source-item">
-                <a href="<%= feed.xmlUrl %>" target="_blank"><%= feed.title %></a>
-            </div>
-        <% }); %>
-    </div>
+<body class="site-page">
+    <%- include('partials/masthead') %>
+    <main>
+        <h1>GeoFeeds Sources (<%= feeds.length %>)</h1>
+        <div class="feed-list">
+            <% feeds.forEach(function(feed) { %>
+                <div class="feed-source-item">
+                    <a href="<%= feed.xmlUrl %>" target="_blank"><%= feed.title %></a>
+                </div>
+            <% }); %>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <%- include('partials/feed-submissions') %>
+    </footer>
 <!-- Default Statcounter code for GeoFeeds https://geofeeds.co -->
 <script type="text/javascript">
     var sc_project=<%= process.env.sc_project%>; 
@@ -29,4 +37,4 @@
     referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
     <!-- End of Statcounter Code -->
 </body>
-</html> 
+</html>

@@ -3,25 +3,24 @@
 <head>
     <title><%= title %> | GeoFeeds</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=600">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/masthead.css">
 </head>
-<body class="briefing-page">
-    <header class="site-header">
-        <img src="/images/geofeeds_header.png" alt="GeoFeeds - Spatial News Aggregator" class="header-image" />
-    </header>
-    <h1>Geospatial News Aggregator</h1>
-    <h4>Add your feed - <a href="https://bsky.app/profile/geobabbler.bsky.social">@geobabbler</a>, <a href="https://bsky.app/profile/jamesfee.bsky.social">@jamesfee</a> or create an <a href="https://github.com/geobabbler/neptune">issue on Github</a>.</h4>
-    <h5><a href="/list">List of feeds</a> | <a href="/feed">Raw RSS</a> | <a href="/briefings">Briefings</a></h5>
-    <div class="feed-item">
+<body class="site-page briefing-page">
+    <%- include('partials/masthead') %>
+    <main class="feed-item">
         <div class="feed-description">
             <%- html %>
         </div>
-    </div>
-    <pre>Powered by Neptune</pre>
-    <h3>In memory of <a href="https://spatiallyadjusted.com/planetgs/">Planet Geospatial</a>:  2005-2014</h3>
-    <h4>Trans rights are human rights.</h4>
+    </main>
+    <footer class="site-footer">
+        <%- include('partials/feed-submissions') %>
+        <pre>Powered by Neptune</pre>
+        <h3>In memory of <a href="https://spatiallyadjusted.com/planetgs/">Planet Geospatial</a>:  2005-2014</h3>
+        <h4>Trans rights are human rights.</h4>
+    </footer>
 <!-- Default Statcounter code for GeoFeeds https://geofeeds.co -->
 <script type="text/javascript">
     var sc_project=13087567; 

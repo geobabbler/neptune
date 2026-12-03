@@ -3,18 +3,26 @@
 <head>
     <title>GeoFeeds Briefings</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/masthead.css">
 </head>
-<body>
-    <h1>GeoFeeds Briefings (<%= briefings.length %>)</h1>
-    <div class="feed-list">
-        <% briefings.forEach(function(briefing) { %>
-            <div class="feed-source-item">
-                <a href="<%= briefing.url %>"><%= briefing.title %></a>
-            </div>
-        <% }); %>
-    </div>
+<body class="site-page">
+    <%- include('partials/masthead') %>
+    <main>
+        <h1>GeoFeeds Briefings (<%= briefings.length %>)</h1>
+        <div class="feed-list">
+            <% briefings.forEach(function(briefing) { %>
+                <div class="feed-source-item">
+                    <a href="<%= briefing.url %>"><%= briefing.title %></a>
+                </div>
+            <% }); %>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <%- include('partials/feed-submissions') %>
+    </footer>
 <!-- Default Statcounter code for GeoFeeds https://geofeeds.co -->
 <!-- Default Statcounter code for GeoFeeds
 https://geofeeds.co -->
