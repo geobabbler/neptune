@@ -1,21 +1,12 @@
-.feed-view .site-header {
-    margin-bottom: 8px;
-}
-
-.feed-view .header-image {
-    max-height: 144px;
-}
-
-.feed-view > h1 {
-    margin: 0 0 8px;
-    padding-bottom: 6px;
-    font-size: clamp(1.4rem, 4vw, 2rem);
-}
-
-.feed-view > h4:first-of-type,
-.feed-view > h5 {
-    margin: 6px 0 10px;
-    padding-bottom: 0;
+.feed-view .post-list-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
     border: 0;
 }
 
@@ -119,15 +110,6 @@
 }
 
 @media (max-width: 600px) {
-    body.feed-view {
-        margin: 0;
-        padding: 12px;
-    }
-
-    .feed-view .header-image {
-        max-height: 100px;
-    }
-
     .feed-view .post-row {
         padding: 12px;
     }

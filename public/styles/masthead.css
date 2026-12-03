@@ -1,0 +1,127 @@
+.site-page .site-masthead {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    min-height: 80px;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    color: #142742;
+    background: #fff url('/images/masthead-contours.svg') no-repeat right bottom / min(65%, 620px) auto;
+}
+
+.site-page .masthead-logo {
+    display: block;
+    width: 181px;
+    height: 46px;
+    overflow: hidden;
+}
+
+.site-page .masthead-logo img {
+    display: block;
+    width: 200px;
+    height: auto;
+    /* Trim the supplied PNG's transparent margins without changing the asset. */
+    transform: translate(-10px, -10px);
+}
+
+.site-page .masthead-tagline {
+    margin: -7px 0 0 53px;
+    color: #4d5964;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+}
+
+.site-page .masthead-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 12px;
+}
+
+.site-page .masthead-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+}
+
+.site-page .masthead-nav .masthead-briefing {
+    color: #075e56;
+    font-weight: 700;
+}
+
+.site-page .masthead-nav .masthead-utility {
+    color: #4d5964;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.site-page .masthead-nav a:hover,
+.site-page .masthead-nav a:focus-visible,
+.site-page .masthead-nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+.site-page .site-masthead a:focus-visible,
+.site-page .site-footer a:focus-visible,
+.site-page #add-a-feed:focus {
+    outline: 2px solid #075e56;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.site-page #add-a-feed {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.site-page #add-a-feed h2,
+.site-page #add-a-feed p {
+    margin: 0;
+}
+
+.site-page #add-a-feed h2 {
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    body.site-page {
+        margin: 0;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-page .site-masthead {
+        position: relative;
+        padding: 8px 12px 4px;
+        background-image: none;
+    }
+
+    .site-page .masthead-tagline {
+        display: none;
+    }
+
+    .site-page .masthead-nav {
+        column-gap: 6px;
+    }
+
+    .site-page .masthead-nav .masthead-utility {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+    }
+}

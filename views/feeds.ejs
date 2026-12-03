@@ -6,16 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/masthead.css">
     <link rel="stylesheet" href="/styles/feed-view.css">
 </head>
-<body class="feed-view">
-    <header class="site-header">
-        <img src="/images/geofeeds_header.png" alt="GeoFeeds - Spatial News Aggregator" class="header-image" />
-    </header>
-    <h1>Geospatial News Aggregator</h1>
-    <h4>Add your feed - <a href="https://bsky.app/profile/geobabbler.bsky.social">@geobabbler</a>, <a href="https://bsky.app/profile/jamesfee.bsky.social">@jamesfee</a> or create an <a href="https://github.com/geobabbler/neptune">issue on Github</a>.</h4>
-    <h5><a href="/list">List of feeds</a> | <a href="/feed">Raw RSS</a> | <a href="/briefings">Briefings</a></h5>
-    <main class="post-list" aria-label="Latest posts">
+<body class="site-page feed-view">
+    <%- include('partials/masthead') %>
+    <main class="post-list" aria-labelledby="post-list-heading">
+        <h1 class="post-list-heading" id="post-list-heading">Latest posts</h1>
         <% items.forEach(function(item) { %>
             <article class="post-row">
                 <div class="post-copy">
@@ -50,9 +47,12 @@
             </article>
         <% }); %>
     </main>
-    <pre>Powered by Neptune</pre>
-    <h3>In memory of <a href="https://spatiallyadjusted.com/planetgs/">Planet Geospatial</a>:  2005-2014</h3>
-    <h4>Trans rights are human rights.</h4>
+    <footer class="site-footer">
+        <%- include('partials/feed-submissions') %>
+        <pre>Powered by Neptune</pre>
+        <h3>In memory of <a href="https://spatiallyadjusted.com/planetgs/">Planet Geospatial</a>:  2005-2014</h3>
+        <h4>Trans rights are human rights.</h4>
+    </footer>
 <!-- Default Statcounter code for GeoFeeds https://geofeeds.co -->
 <!-- Default Statcounter code for GeoFeeds
 https://geofeeds.co -->
