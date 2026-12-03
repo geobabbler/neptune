@@ -28,7 +28,8 @@
         <% } %>
         <div class="post-list">
             <% items.forEach(function(item) { %>
-                <article class="post-row">
+                <% const compact = !item.excerpt; %>
+                <article class="post-row<%= compact ? ' post-row--compact' : '' %>">
                     <div class="post-copy">
                         <div class="post-source"><%= item.source %></div>
                         <h2 class="post-title">
@@ -38,22 +39,22 @@
                                 <%= item.title %>
                             <% } %>
                         </h2>
-                        <% if (item.author || item.date) { %>
+                        <% if ((!compact && item.author) || item.date) { %>
                             <div class="post-meta">
-                                <% if (item.author) { %><span>By <%= item.author %></span><% } %>
-                                <% if (item.author && item.date) { %><span aria-hidden="true">·</span><% } %>
+                                <% if (!compact && item.author) { %><span>By <%= item.author %></span><% } %>
+                                <% if (!compact && item.author && item.date) { %><span aria-hidden="true">·</span><% } %>
                                 <% if (item.date) { %>
                                     <time datetime="<%= item.date.iso %>" title="<%= item.date.full %>" aria-label="<%= item.date.full %>"><%= item.date.label %></time>
                                 <% } %>
                             </div>
                         <% } %>
                         <% if (item.excerpt) { %><p class="post-excerpt"><%= item.excerpt %></p><% } %>
-                        <% if (item.link) { %>
+                        <% if (!compact && item.link) { %>
                             <% const readLabel = item.source === 'Unknown source' ? 'Read original post' : `Read on ${item.source}`; %>
                             <a class="post-read" href="<%= item.link %>" target="_blank" rel="noopener" aria-label="<%= readLabel %>: <%= item.title %>"><%= readLabel %> <span aria-hidden="true">→</span></a>
                         <% } %>
                     </div>
-                    <% if (item.imageUrl) { %>
+                    <% if (!compact && item.imageUrl) { %>
                         <div class="post-thumbnail">
                             <img src="<%= item.imageUrl %>" alt="" loading="lazy" decoding="async" />
                         </div>

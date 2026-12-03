@@ -109,9 +109,31 @@
     border-radius: 4px;
 }
 
+.feed-view .post-row--compact {
+    padding-block: 8px;
+}
+
+.feed-view .post-row--compact .post-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+}
+
+.feed-view .post-row--compact .post-title {
+    min-width: 0;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
 @media (max-width: 600px) {
     .feed-view .post-row {
-        padding: 12px;
+        padding-inline: 12px;
+    }
+
+    .feed-view .post-row:not(.post-row--compact) {
+        padding-block: 12px;
     }
 
     .feed-view .post-thumbnail {
