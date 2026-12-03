@@ -9,7 +9,6 @@ const { Builder } = require('xml2js');
 const schedule = require('node-schedule');
 const ejs = require('ejs');
 const RSS = require('rss');
-const { decode } = require('html-entities');
 const { marked } = require('marked');
 const CONFIG = require('./config');
 const { getFeedMetadata } = require('./lib/opml');
@@ -21,6 +20,8 @@ const {
 } = require('./lib/aggregation-state');
 const { buildServiceMetadata } = require('./lib/service-metadata');
 const { prepareFeedViewItem } = require('./lib/feed-view');
+const { normalizeFeedTitle, prepareRssTitle } = require('./lib/feed-title');
+const { deduplicateFeedItems } = require('./lib/unique-feed-items');
 const { getLatestBriefingLink } = require('./lib/briefing-link');
 const { extractBriefingTopics, formatBriefingDate, groupBriefingsByMonth } = require('./lib/briefing-preview');
 
@@ -91,8 +92,7 @@ if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir);
 const filterFeedContent = (feedXml) => {
   const $ = cheerio.load(feedXml, { xmlMode: true });
   $('title').each((_, elem) => {
-    const text = $(elem).text();
-    $(elem).text(text.replace(/<[^>]+>/g, ''));
+    $(elem).text($(elem).text());
   });
   return $.xml();
 };
@@ -223,7 +223,8 @@ const renderFeeds = async (rssFeed) => {
     return dateB - dateA;
   });
 
-  return feedItems.map(item => prepareFeedViewItem(item, now));
+  // Existing snapshots can still contain copies written before aggregation deduplicated them.
+  return deduplicateFeedItems(feedItems).map(item => prepareFeedViewItem(item, now));
 };
 
 async function getMastheadData(currentPath) {
@@ -449,25 +450,6 @@ function escapeInvalidAmpersandsInHtml(html) {
   );
 }
 
-function escapeXmlText(s) {
-  return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-/** Plain-text RSS titles: HTML-like content confuses interoperability checks; normalize then XML-escape. */
-function prepareRssTitle(source, title) {
-  let t = `${source || ''} - ${title || ''}`;
-  try {
-    t = decode(t);
-  } catch {
-    // keep raw t
-  }
-  t = t.replace(/<[^>]*>/g, '');
-  return escapeXmlText(t);
-}
-
 /** Wrap snippet so validators do not treat leading "--" etc. as a malformed HTML fragment root. */
 function prepareRssDescription(html) {
   const sanitized = escapeInvalidAmpersandsInHtml(html || '');
@@ -492,6 +474,7 @@ const generateRSSFeed = async (feeds) => {
       item.imageUrl && typeof item.imageUrl === 'string' ? toAsciiRssUrl(item.imageUrl) : '';
     return {
       ...item,
+      source: normalizeFeedTitle(item.source),
       rssTitle: prepareRssTitle(item.source, item.title),
       rssDescription: prepareRssDescription(item.description),
       rssLink: linkEnc || item.link,

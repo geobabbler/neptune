@@ -34,6 +34,7 @@ test('trims long excerpts at word boundaries and omits image-only excerpts', () 
   assert.match(excerpt, /…$/);
   assert.equal(text[excerpt.length - 1], ' ');
   assert.equal(prepareFeedViewItem({ ...article, description: '<img src="map.png"><style>img { color: red; }</style>' }).excerpt, '');
+  assert.equal(prepareFeedViewItem({ ...article, description: '<a href="/article">Read more →</a>' }).excerpt, '');
 });
 
 test('shows recent relative times and keeps exact, older dates available', () => {
@@ -57,7 +58,7 @@ test('renders a single optional thumbnail and keeps the original link outside th
     },
     items: [
       prepareFeedViewItem(article, now),
-      prepareFeedViewItem({ ...article, imageUrl: null, description: '', author: null, pubDate: null }, now),
+      prepareFeedViewItem({ ...article, description: '<p>&nbsp;</p>' }, now),
     ],
   });
   const $ = cheerio.load(html);
@@ -69,8 +70,12 @@ test('renders a single optional thumbnail and keeps the original link outside th
   assert.equal(illustrated.find('.post-excerpt a, .post-excerpt img').length, 0);
   assert.equal(illustrated.find('.post-excerpt + .post-read').attr('href'), article.link);
   assert.equal(illustrated.find('.post-read').text(), 'Read on Maps Mania →');
-  assert.equal(textOnly.find('.post-thumbnail, .post-excerpt, .post-meta').length, 0);
-  assert.equal(textOnly.find('.post-read').attr('href'), article.link);
+  assert.ok(textOnly.hasClass('post-row--compact'));
+  assert.equal(textOnly.find('.post-thumbnail, .post-excerpt, .post-read').length, 0);
+  assert.equal(textOnly.find('a').length, 1);
+  assert.equal(textOnly.find('.post-title a').attr('href'), article.link);
+  assert.equal(textOnly.find('.post-source').text(), 'Maps Mania');
+  assert.equal(textOnly.find('time').text(), '3h ago');
   assert.equal($('.masthead-logo img').attr('alt'), 'GeoFeeds');
   assert.equal($('.masthead-briefing').attr('href'), '/briefings/geofeeds-briefing-2026-12-03.md');
   assert.equal($('.masthead-briefing').text(), 'Today’s briefing');
