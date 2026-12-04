@@ -7,18 +7,72 @@
     <link rel="icon" type="image/png" href="/images/geofeeds_logo.png">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/masthead.css">
+    <link rel="stylesheet" href="/styles/source-icons.css">
+    <link rel="stylesheet" href="/styles/sources.css">
+    <script src="/scripts/source-icons.js" defer></script>
+    <script src="/scripts/sources.js" defer></script>
 </head>
 <body class="site-page">
     <%- include('partials/masthead') %>
-    <main>
-        <h1>GeoFeeds Sources (<%= feeds.length %>)</h1>
-        <div class="feed-list">
-            <% feeds.forEach(function(feed) { %>
-                <div class="feed-source-item">
-                    <a href="<%= feed.xmlUrl %>" target="_blank"><%= feed.title %></a>
+    <main class="source-directory">
+        <h1>GeoFeeds Sources</h1>
+        <div class="source-controls" hidden>
+            <div class="source-field source-search">
+                <label for="source-query">Search sources</label>
+                <input type="search" id="source-query" placeholder="Name or domain">
+            </div>
+            <% if (categories.length) { %>
+                <div class="source-field">
+                    <label for="source-category">Category</label>
+                    <select id="source-category">
+                        <option value="">All categories</option>
+                        <% for (const option of categories) { %><option value="<%= option.value %>"><%= option.text %></option><% } %>
+                    </select>
                 </div>
-            <% }); %>
+            <% } %>
+            <% if (languages.length) { %>
+                <div class="source-field">
+                    <label for="source-language">Language</label>
+                    <select id="source-language">
+                        <option value="">All languages</option>
+                        <% for (const option of languages) { %><option value="<%= option.value %>"><%= option.text %></option><% } %>
+                    </select>
+                </div>
+            <% } %>
+            <button type="button" id="source-clear">Clear</button>
         </div>
+        <div class="source-directory-status">
+            <p id="source-count" role="status"><%= feeds.length %> <%= feeds.length === 1 ? 'source' : 'sources' %></p>
+            <% if (feeds.some(feed => feed.activity)) { %>
+                <p>Posting activity is based on <%= activityDays %> days of observed posts.</p>
+            <% } %>
+        </div>
+        <p class="source-empty"<% if (feeds.length) { %> hidden<% } %>><%= feeds.length ? 'No sources found. Try a different search or clear the filters.' : 'No sources have been added yet.' %></p>
+        <ul class="source-results" aria-label="Feed sources">
+            <% for (const feed of feeds) { %>
+                <li class="source-row" data-search="<%= [feed.title, feed.domain, feed.feedDomain].join(' ') %>" data-category="<%= feed.category || '' %>" data-language="<%= feed.language || '' %>">
+                    <%- include('partials/source-icon', { icon: feed.icon }) %>
+                    <div class="source-information">
+                        <h2>
+                            <% if (feed.siteUrl) { %>
+                                <a href="<%= feed.siteUrl %>"><%= feed.title %></a>
+                            <% } else { %>
+                                <%= feed.title %>
+                            <% } %>
+                        </h2>
+                        <ul class="source-details" aria-label="Source details">
+                            <% if (feed.domain) { %><li><%= feed.domain %></li><% } %>
+                            <% if (feed.categoryLabel) { %><li><%= feed.categoryLabel %></li><% } %>
+                            <% if (feed.languageLabel) { %><li><%= feed.languageLabel %></li><% } %>
+                            <% if (feed.activity) { %><li><%= feed.activity %></li><% } %>
+                        </ul>
+                    </div>
+                    <% if (feed.xmlUrl) { %>
+                        <a class="source-rss" href="<%= feed.xmlUrl %>" aria-label="RSS for <%= feed.title %>">RSS</a>
+                    <% } %>
+                </li>
+            <% } %>
+        </ul>
     </main>
     <footer class="site-footer">
         <%- include('partials/feed-submissions') %>

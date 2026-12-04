@@ -34,6 +34,11 @@
 }
 
 .feed-view .post-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    --source-icon-size: 16px;
+    --source-icon-text: 0.5rem;
     color: #35516a;
     font-size: 0.8125rem;
     font-weight: 700;

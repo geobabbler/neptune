@@ -1,0 +1,8 @@
+<% if (icon) { %>
+    <span class="source-icon" style="--source-hue: <%= icon.hue %>" aria-hidden="true">
+        <span><%= icon.initials %></span>
+        <% if (icon.logoUrl) { %>
+            <img src="<%= icon.logoUrl %>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <% } %>
+    </span>
+<% } %>

@@ -26,6 +26,18 @@ npm run go
 By default the app listens on port 8080. Access the aggregated results at:
 - HTML view: [http://localhost:8080/view](http://localhost:8080/view)
 - Aggregated RSS: [http://localhost:8080/feed](http://localhost:8080/feed)
+- Sources directory: [http://localhost:8080/list](http://localhost:8080/list)
+
+The sources directory uses each OPML entry's `htmlUrl` for the publication link
+and keeps its `xmlUrl` as a separate RSS link. Optional `category` values are
+`blog`, `vendor`, `news`, `newsletter`, `jobs`, `podcast`, and `video`. Use
+`language` for a verified language tag if the feed does not declare the right
+one, and `logoUrl` for a confirmed logo. The logo is separate from the
+`defaultImageUrl` used as article artwork.
+
+Posting activity is based on publication dates seen during aggregation in the
+preceding 90 days. Sources without enough metadata to make an observation are
+left unlabeled.
 
 For MCP (Model Context Protocol) clients, the HTTP endpoint is:
 - MCP endpoint: [http://localhost:8080/mcp](http://localhost:8080/mcp)
