@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/masthead.css">
     <link rel="stylesheet" href="/styles/feed-view.css">
+    <link rel="stylesheet" href="/styles/source-icons.css">
+    <script src="/scripts/source-icons.js" defer></script>
     <link rel="stylesheet" href="/styles/briefing-preview.css">
 </head>
 <body class="site-page feed-view">
@@ -31,7 +33,7 @@
                 <% const compact = !item.excerpt; %>
                 <article class="post-row<%= compact ? ' post-row--compact' : '' %>">
                     <div class="post-copy">
-                        <div class="post-source"><%= item.source %></div>
+                        <div class="post-source"><%- include('partials/source-icon', { icon: item.sourceIcon }) %><span><%= item.source %></span></div>
                         <h2 class="post-title">
                             <% if (item.link) { %>
                                 <a href="<%= item.link %>" target="_blank" rel="noopener"><%= item.title %></a>

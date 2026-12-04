@@ -1,0 +1,33 @@
+.source-icon {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--source-icon-size, 36px);
+    block-size: var(--source-icon-size, 36px);
+    overflow: hidden;
+    border: 1px solid hsl(var(--source-hue, 175) 25% 80%);
+    border-radius: 5px;
+    box-sizing: border-box;
+    background: hsl(var(--source-hue, 175) 35% 93%);
+    color: hsl(var(--source-hue, 175) 58% 24%);
+    font-size: var(--source-icon-text, 0.75rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.source-icon img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    box-sizing: border-box;
+    background: #fff;
+    object-fit: contain;
+    opacity: 0;
+}
+
+.source-icon img.is-loaded {
+    opacity: 1;
+}

@@ -12,6 +12,7 @@ const RSS = require('rss');
 const { marked } = require('marked');
 const CONFIG = require('./config');
 const { getFeedMetadata } = require('./lib/opml');
+const { buildSourceDirectory, countRecentPosts, declaredFeedLanguage, sourceIcon } = require('./lib/source-directory');
 const { summarizeText, extractFeedItems, extractImageUrl, extractImageFromHtml, isValidImageUrl, resolveImageUrl, enrichItemsMissingImages } = require('./lib/feeds');
 const { fetchAndCacheFeed } = require('./lib/feed-fetch');
 const {
@@ -97,53 +98,33 @@ const filterFeedContent = (feedXml) => {
   return $.xml();
 };
 
-// Cached OPML host → title map for renderFeeds
-let opmlSourceByHostCache = null;
-let opmlSourceByHostMtimeMs = 0;
+// Cache the OPML lookups used by the post list.
+let opmlSourceLookups = null;
+let opmlLookupsMtimeMs = 0;
 
-const getOpmlSourceByHost = async () => {
+const getOpmlSourceLookups = async () => {
   const opmlFile = path.join(__dirname, 'feeds.opml');
-
   try {
-    if (!fs.existsSync(opmlFile)) {
-      return {};
-    }
+    const { mtimeMs } = fs.statSync(opmlFile);
+    if (opmlSourceLookups && opmlLookupsMtimeMs === mtimeMs) return opmlSourceLookups;
 
-    const stats = fs.statSync(opmlFile);
-    const mtimeMs = stats.mtimeMs;
-
-    // Return cached map if file hasn't changed
-    if (opmlSourceByHostCache && opmlSourceByHostMtimeMs === mtimeMs) {
-      return opmlSourceByHostCache;
-    }
-
-    const opmlContent = fs.readFileSync(opmlFile, 'utf8');
-    const opmlResult = await xml2js.parseStringPromise(opmlContent);
-    const outlines = opmlResult.opml?.body?.[0]?.outline || [];
-
-    const map = {};
-    outlines.forEach((outline) => {
-      if (outline.$ && outline.$.xmlUrl) {
-        const xmlUrl = outline.$.xmlUrl;
-        const title = outline.$.title || outline.$.text || 'Untitled';
-        try {
-          const urlObj = new URL(xmlUrl);
-          const host = urlObj.hostname;
-          if (host && !map[host]) {
-            map[host] = title;
-          }
-        } catch (e) {
-          // Ignore malformed URLs in OPML
-        }
+    const byHost = new Map();
+    const logosByTitle = new Map();
+    for (const feed of await getFeedMetadata(opmlFile)) {
+      try {
+        const host = new URL(feed.url).hostname;
+        if (host && !byHost.has(host)) byHost.set(host, feed.title);
+      } catch {
+        // Invalid feed URLs cannot supply a publisher hostname.
       }
-    });
-
-    opmlSourceByHostCache = map;
-    opmlSourceByHostMtimeMs = mtimeMs;
-    return map;
+      if (feed.logoUrl) logosByTitle.set(normalizeFeedTitle(feed.title).toLowerCase(), feed.logoUrl);
+    }
+    opmlSourceLookups = { byHost, logosByTitle };
+    opmlLookupsMtimeMs = mtimeMs;
+    return opmlSourceLookups;
   } catch (e) {
     console.warn('Warning: could not build OPML source map for renderFeeds:', e.message);
-    return {};
+    return { byHost: new Map(), logosByTitle: new Map() };
   }
 };
 
@@ -155,7 +136,7 @@ const renderFeeds = async (rssFeed) => {
   const result = await xml2js.parseStringPromise(rssFeed);
 
   // Get cached host → title map from OPML
-  const opmlSourceByHost = await getOpmlSourceByHost();
+  const { byHost, logosByTitle } = await getOpmlSourceLookups();
 
   const items = result.rss.channel[0].item || [];
   const now = Date.now();
@@ -194,8 +175,8 @@ const renderFeeds = async (rssFeed) => {
       try {
         const linkUrl = new URL(item.link[0]);
         const host = linkUrl.hostname;
-        if (host && opmlSourceByHost[host]) {
-          source = opmlSourceByHost[host];
+        if (host && byHost.has(host)) {
+          source = byHost.get(host);
         }
       } catch (e) {
         // If link is not a valid absolute URL, keep existing source value
@@ -224,7 +205,14 @@ const renderFeeds = async (rssFeed) => {
   });
 
   // Existing snapshots can still contain copies written before aggregation deduplicated them.
-  return deduplicateFeedItems(feedItems).map(item => prepareFeedViewItem(item, now));
+  const icons = new Map();
+  return deduplicateFeedItems(feedItems).map(item => {
+    const prepared = prepareFeedViewItem(item, now);
+    if (!icons.has(prepared.source)) {
+      icons.set(prepared.source, sourceIcon(prepared.source, logosByTitle.get(prepared.source.toLowerCase())));
+    }
+    return { ...prepared, sourceIcon: icons.get(prepared.source) };
+  });
 };
 
 async function getMastheadData(currentPath) {
@@ -282,6 +270,7 @@ const aggregateFeeds = async (useCache = true, lastRefreshTime = null) => {
     }
 
     const aggregatedFeeds = [];
+    const observationTime = Date.now();
     const feedMetadataForIndex = []; // Track metadata for MCP index
 
     // Process feeds with a simple concurrency limit for better performance
@@ -341,6 +330,8 @@ const aggregateFeeds = async (useCache = true, lastRefreshTime = null) => {
                     url,
                     title: feedTitle,
                     itemCount: mergedForAgg.items.length,
+                    language: declaredFeedLanguage(parsedFeed),
+                    recentPostCount: countRecentPosts(mergedForAgg.items, observationTime),
                     lastUpdated: fs.existsSync(cachePath)
                       ? fs.statSync(cachePath).mtime.toISOString()
                       : new Date().toISOString(),
@@ -552,34 +543,14 @@ app.get('/feed', async (req, res) => {
   await aggregateFeeds(false);
 })();
 
-// Add this function to parse OPML and return feed info
-const getFeedList = async () => {
-  const opmlFile = path.join(__dirname, 'feeds.opml');
-  try {
-    const feeds = await getFeedMetadata(opmlFile);
-    return feeds
-      .map(feed => ({
-        title: feed.title,
-        // For the list page, we want a link users can click; prefer htmlUrl if present,
-        // otherwise fall back to xmlUrl. Since lib/opml only exposes xmlUrl, we use that here.
-        xmlUrl: feed.url,
-      }))
-      .sort((a, b) => a.title.localeCompare(b.title)); // Sort alphabetically
-  } catch (error) {
-    console.error('Error parsing OPML:', error);
-    return [];
-  }
-};
-
-// Update the endpoint to handle async function
 app.get('/list', async (req, res) => {
   try {
-    const feeds = await getFeedList();
-    const html = await ejs.renderFile(
-      path.join(__dirname, 'views', 'list.ejs'),
-      { feeds, ...await getMastheadData('/list') }
-    );
-    res.send(html);
+    const [feeds, masthead] = await Promise.all([
+      getFeedMetadata(path.join(__dirname, 'feeds.opml')),
+      getMastheadData('/list'),
+    ]);
+    const directory = buildSourceDirectory(feeds, mcpCache.readMetadataIndex(cacheDir));
+    res.render('list', { ...directory, ...masthead });
   } catch (error) {
     console.error('Error generating feed list:', error);
     res.status(500).send('Error generating feed list');

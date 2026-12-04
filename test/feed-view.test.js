@@ -74,7 +74,7 @@ test('renders a single optional thumbnail and keeps the original link outside th
   assert.equal(textOnly.find('.post-thumbnail, .post-excerpt, .post-read').length, 0);
   assert.equal(textOnly.find('a').length, 1);
   assert.equal(textOnly.find('.post-title a').attr('href'), article.link);
-  assert.equal(textOnly.find('.post-source').text(), 'Maps Mania');
+  assert.equal(textOnly.find('.post-source').text().trim(), 'Maps Mania');
   assert.equal(textOnly.find('time').text(), '3h ago');
   assert.equal($('.masthead-logo img').attr('alt'), 'GeoFeeds');
   assert.equal($('.masthead-briefing').attr('href'), '/briefings/geofeeds-briefing-2026-12-03.md');

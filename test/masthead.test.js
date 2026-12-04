@@ -4,6 +4,7 @@ const path = require('node:path');
 const cheerio = require('cheerio');
 const ejs = require('ejs');
 const { groupBriefingsByMonth } = require('../lib/briefing-preview');
+const { buildSourceDirectory } = require('../lib/source-directory');
 
 const briefingLink = {
   href: '/briefings/geofeeds-briefing-2026-12-03.md',
@@ -13,7 +14,7 @@ const expectedNav = [briefingLink.href, '/briefings', '/list', '/feed', '#add-a-
 
 const pages = [
   ['feeds', '/view', { featuredBriefing: null, items: [] }, 'Latest posts'],
-  ['list', '/list', { feeds: [{ title: 'Test source', xmlUrl: 'https://example.com/rss' }] }, 'GeoFeeds Sources (1)'],
+  ['list', '/list', buildSourceDirectory([{ title: 'Test source', url: 'https://example.com/rss' }]), 'GeoFeeds Sources'],
   ['briefings', '/briefings', { briefingCount: 1, months: groupBriefingsByMonth([
     { title: 'Sample briefing', url: briefingLink.href, dateStr: '2026-12-03', topics: [] },
   ]) }, 'GeoFeeds Briefings (1)'],
