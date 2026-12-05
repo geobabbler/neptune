@@ -177,5 +177,68 @@
     <outline text="EarthDaily Blog" title="EarthDaily Blog" description="" type="rss" version="RSS" htmlUrl="https://earthdaily.com/blog" xmlUrl="https://earthdaily.com/blog/rss.xml" category="vendor"/>
     <outline text="ICEYE Blog" title="ICEYE Blog" description="" type="rss" version="RSS" htmlUrl="https://www.iceye.com/blog" xmlUrl="https://www.iceye.com/blog/rss.xml" category="vendor"/>
     <outline text="Sam Woodcock" title="Sam Woodcock" description="" type="rss" version="RSS" htmlUrl="https://spwoodcock.dev" xmlUrl="https://spwoodcock.dev/feed.xml" category="blog"/>
+    <outline text="Mark Litwintschik’s Tech Blog" title="Mark Litwintschik’s Tech Blog" type="rss" version="Atom" htmlUrl="https://tech.marksblogg.com/" xmlUrl="https://tech.marksblogg.com/feeds/all.atom.xml" category="blog"/>
+    <outline text="Sean Gillies" title="Sean Gillies" type="rss" version="RSS" htmlUrl="https://sgillies.net/" xmlUrl="https://sgillies.net/rss.xml" category="blog" language="en"/>
+    <outline text="Geo tips &amp; tricks" title="Geo tips &amp; tricks" type="rss" version="RSS" htmlUrl="https://erouault.blogspot.com/" xmlUrl="https://erouault.blogspot.com/feeds/posts/default?alt=rss" category="blog"/>
+    <outline text="Matt Forrest" title="Matt Forrest" type="rss" version="RSS" htmlUrl="https://forrest.nyc" xmlUrl="https://forrest.nyc/feed/" category="blog" language="en"/>
+    <outline text="Thinking in spatial patterns" title="Thinking in spatial patterns" type="rss" version="RSS" htmlUrl="https://jakubnowosad.com/posts.html" xmlUrl="https://jakubnowosad.com/posts.xml" category="blog"/>
+    <outline text="R Geomatic" title="R Geomatic" type="rss" version="RSS" htmlUrl="https://rcarto.github.io/" xmlUrl="https://rcarto.github.io/index.xml" category="blog"/>
+    <outline text="WALKER DATA" title="WALKER DATA" type="rss" version="RSS" htmlUrl="https://walker-data.com/blog.html" xmlUrl="https://walker-data.com/blog.xml" category="blog"/>
+    <outline text="Dr Dominic Royé" title="Dr Dominic Royé" type="rss" version="RSS" htmlUrl="https://dominicroye.github.io/blog/" xmlUrl="https://dominicroye.github.io/blog/index.xml" category="blog"/>
+    <outline text="Geoff Boeing" title="Geoff Boeing" type="rss" version="Atom" htmlUrl="https://geoffboeing.com/" xmlUrl="https://geoffboeing.com/feed/index.xml" category="blog"/>
+    <outline text="KnowWhere" title="KnowWhere" type="rss" version="RSS" htmlUrl="https://knowwhereconsulting.co.uk" xmlUrl="https://knowwhereconsulting.co.uk/feed/" category="vendor" language="en"/>
+    <outline text="Imagico.de" title="Imagico.de" type="rss" version="RSS" htmlUrl="https://imagico.de/blog" xmlUrl="https://imagico.de/blog/en/feed/" category="blog" language="en"/>
+    <outline text="Jochen Topf" title="Jochen Topf" type="rss" version="RSS" htmlUrl="https://blog.jochentopf.com/" xmlUrl="https://blog.jochentopf.com/feed.xml" category="blog" language="en"/>
+    <outline text="Neis One!" title="Neis One!" type="rss" version="RSS" htmlUrl="https://neis-one.org" xmlUrl="https://neis-one.org/feed/" category="blog" language="en"/>
+    <outline text="macwright.com" title="macwright.com" type="rss" version="RSS" htmlUrl="https://macwright.com" xmlUrl="https://macwright.com/rss.xml" category="blog"/>
+    <outline text="Simon Willison's Weblog: geospatial" title="Simon Willison's Weblog: geospatial" type="rss" version="Atom" htmlUrl="https://simonwillison.net/" xmlUrl="https://simonwillison.net/tags/geospatial.atom" category="blog" language="en"/>
+    <outline text="Planet Pulse" title="Planet Pulse" type="rss" version="RSS" htmlUrl="https://www.planet.com/pulse/" xmlUrl="https://www.planet.com/pulse/rss/" category="vendor" language="en"/>
+    <outline text="Vantor Blog" title="Vantor Blog" type="rss" version="RSS" htmlUrl="https://vantor.com/blog/" xmlUrl="https://vantor.com/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Umbra" title="Umbra" type="rss" version="RSS" htmlUrl="https://umbra.space" xmlUrl="https://umbra.space/feed/" category="vendor" language="en"/>
+    <outline text="Satellogic" title="Satellogic" type="rss" version="RSS" htmlUrl="https://satellogic.com/" xmlUrl="https://satellogic.com/feed/" category="vendor" language="en"/>
+    <outline text="SkyWatch" title="SkyWatch" type="rss" version="RSS" htmlUrl="https://skywatch.com" xmlUrl="https://skywatch.com/feed/" category="vendor" language="en"/>
+    <outline text="Wherobots Blog" title="Wherobots Blog" type="rss" version="RSS" htmlUrl="https://wherobots.com/blog/" xmlUrl="https://wherobots.com/feed/" category="vendor" language="en"/>
+    <outline text="Earthmover Blog" title="Earthmover Blog" type="rss" version="RSS" htmlUrl="https://earthmover.io/" xmlUrl="https://www.earthmover.io/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Fused Blog" title="Fused Blog" type="rss" version="RSS" htmlUrl="https://docs.fused.io/blog/" xmlUrl="https://docs.fused.io/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Stamen" title="Stamen" type="rss" version="RSS" htmlUrl="https://stamen.com/blog/" xmlUrl="https://stamen.com/feed/" category="vendor" language="en"/>
+    <outline text="Stadia Maps Blog" title="Stadia Maps Blog" type="rss" version="RSS" htmlUrl="https://stadiamaps.com/blog/" xmlUrl="https://stadiamaps.com/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Geoapify Location Platform" title="Geoapify Location Platform" type="rss" version="RSS" htmlUrl="https://www.geoapify.com" xmlUrl="https://www.geoapify.com/rss.xml" category="vendor"/>
+    <outline text="HERE360 News" title="HERE360 News" type="rss" version="RSS" htmlUrl="https://www.here.com/learn/blog" xmlUrl="https://www.here.com/learn/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Google Maps Platform Blog" title="Google Maps Platform Blog" type="rss" version="RSS" htmlUrl="https://mapsplatform.google.com/resources/blog" xmlUrl="https://mapsplatform.google.com/resources/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Azure Maps Blog" title="Azure Maps Blog" type="rss" version="RSS" htmlUrl="https://techcommunity.microsoft.com/t5/azure-maps-blog/bg-p/AzureMapsBlog" xmlUrl="https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureMapsBlog" category="vendor"/>
+    <outline text="Regrid Blog" title="Regrid Blog" type="rss" version="RSS" htmlUrl="https://regrid.com/blog" xmlUrl="https://regrid.com/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="Blue Raster" title="Blue Raster" type="rss" version="RSS" htmlUrl="https://blueraster.com" xmlUrl="https://blueraster.com/feed/" category="vendor" language="en"/>
+    <outline text="Woolpert" title="Woolpert" type="rss" version="RSS" htmlUrl="https://woolpert.com/about/news-and-insights/" xmlUrl="https://woolpert.com/feed/" category="vendor" language="en"/>
+    <outline text="GeoWGS84 Corp." title="GeoWGS84 Corp." type="rss" version="RSS" htmlUrl="https://www.geowgs84.com/blog" xmlUrl="https://www.geowgs84.com/blog-feed.xml" category="vendor"/>
+    <outline text="GeoPostcodes" title="GeoPostcodes" type="rss" version="RSS" htmlUrl="https://www.geopostcodes.com/" xmlUrl="https://www.geopostcodes.com/feed/" category="vendor" language="en"/>
+    <outline text="GeoServer" title="GeoServer" type="rss" version="Atom" htmlUrl="https://geoserver.org/" xmlUrl="https://geoserver.org/feed.xml" category="blog"/>
+    <outline text="GRASS News" title="GRASS News" type="rss" version="RSS" htmlUrl="https://grass.osgeo.org/news/" xmlUrl="https://grass.osgeo.org/news/index.xml" category="news" language="en"/>
+    <outline text="QField Blog" title="QField Blog" type="rss" version="RSS" htmlUrl="https://qfield.org/blog/" xmlUrl="https://qfield.org/blog/feed.xml" category="blog" language="en"/>
+    <outline text="OsmAnd Blog" title="OsmAnd Blog" type="rss" version="RSS" htmlUrl="https://osmand.net/blog" xmlUrl="https://osmand.net/blog/rss.xml" category="blog" language="en"/>
+    <outline text="Organic Maps" title="Organic Maps" type="rss" version="Atom" htmlUrl="https://organicmaps.app/news/" xmlUrl="https://organicmaps.app/atom.xml" category="news" language="en"/>
+    <outline text="Nominatim" title="Nominatim" type="rss" version="Atom" htmlUrl="https://nominatim.org/" xmlUrl="https://nominatim.org/feed.xml" category="blog"/>
+    <outline text="Kartoza Blog" title="Kartoza Blog" type="rss" version="RSS" htmlUrl="https://kartoza.com/blog/" xmlUrl="https://kartoza.com/blog/rss.xml" category="vendor" language="en"/>
+    <outline text="3Liz" title="3Liz" type="rss" version="Atom" htmlUrl="https://www.3liz.com/en/" xmlUrl="https://www.3liz.com/en/feeds/all.atom.xml" category="vendor"/>
+    <outline text="52°North Blog" title="52°North Blog" type="rss" version="RSS" htmlUrl="https://blog.52north.org/" xmlUrl="https://blog.52north.org/feed/" category="blog" language="en"/>
+    <outline text="Gispo" title="Gispo" type="rss" version="RSS" htmlUrl="https://www.gispo.fi/en/" xmlUrl="https://www.gispo.fi/en/feed/" category="vendor" language="en"/>
+    <outline text="GeoCat News" title="GeoCat News" type="rss" version="Atom" htmlUrl="https://www.geocat.com/blog/1" xmlUrl="https://www.geocat.com/blog/news-1/feed" category="vendor"/>
+    <outline text="Geofabrik Blog" title="Geofabrik Blog" type="rss" version="RSS" htmlUrl="https://blog.geofabrik.de" xmlUrl="https://blog.geofabrik.de/index.php/feed/" category="vendor" language="en"/>
+    <outline text="Astun Technology" title="Astun Technology" type="rss" version="RSS" htmlUrl="https://www.astuntechnology.com/" xmlUrl="https://astuntechnology.com/feed/" category="vendor" language="en"/>
+    <outline text="Geomatico" title="Geomatico" type="rss" version="RSS" htmlUrl="https://geomatico.es/" xmlUrl="https://geomatico.es/feed/" category="vendor" language="es"/>
+    <outline text="Dekart Blog" title="Dekart Blog" type="rss" version="RSS" htmlUrl="https://dekart.xyz/blog/" xmlUrl="https://dekart.xyz/blog/index.xml" category="vendor" language="en"/>
+    <outline text="International Cartographic Association" title="International Cartographic Association" type="rss" version="RSS" htmlUrl="https://icaci.org" xmlUrl="https://icaci.org/feed/" category="news" language="en"/>
+    <outline text="NACIS" title="NACIS" type="rss" version="RSS" htmlUrl="https://nacis.org" xmlUrl="https://nacis.org/feed/" category="news" language="en"/>
+    <outline text="National States Geographic Information Council" title="National States Geographic Information Council" type="rss" version="RSS" htmlUrl="https://nsgic.org" xmlUrl="https://nsgic.org/feed/" category="news" language="en"/>
+    <outline text="USGIF" title="USGIF" type="rss" version="RSS" htmlUrl="https://usgif.org/" xmlUrl="https://usgif.org/feed/" category="news" language="en"/>
+    <outline text="Federal Geographic Data Committee" title="Federal Geographic Data Committee" type="rss" version="RSS" htmlUrl="https://www.fgdc.gov" xmlUrl="https://www.fgdc.gov/rss.xml" category="news" language="en"/>
+    <outline text="EARSC" title="EARSC" type="rss" version="RSS" htmlUrl="https://earsc.org/" xmlUrl="https://earsc.org/feed/" category="news" language="en"/>
+    <outline text="Copernicus Data Space Ecosystem" title="Copernicus Data Space Ecosystem" type="rss" version="RSS" htmlUrl="https://dataspace.copernicus.eu/" xmlUrl="https://dataspace.copernicus.eu/rss.xml" category="news" language="en"/>
+    <outline text="Digital Earth Africa" title="Digital Earth Africa" type="rss" version="RSS" htmlUrl="https://digitalearthafrica.org/en_za" xmlUrl="https://digitalearthafrica.org/en_za/feed/" category="news" language="en"/>
+    <outline text="FrontierSI" title="FrontierSI" type="rss" version="RSS" htmlUrl="https://frontiersi.com.au" xmlUrl="https://frontiersi.com.au/feed/" category="news" language="en"/>
+    <outline text="HeiGIT" title="HeiGIT" type="rss" version="RSS" htmlUrl="https://heigit.org" xmlUrl="https://heigit.org/feed/" category="news" language="en"/>
+    <outline text="OpenStreetMap UK" title="OpenStreetMap UK" type="rss" version="RSS" htmlUrl="https://osmuk.org" xmlUrl="https://osmuk.org/feed/" category="news" language="en"/>
+    <outline text="YouthMappers" title="YouthMappers" type="rss" version="RSS" htmlUrl="https://www.youthmappers.org/blog" xmlUrl="https://www.youthmappers.org/blog-feed.xml" category="blog"/>
+    <outline text="Global Fishing Watch" title="Global Fishing Watch" type="rss" version="RSS" htmlUrl="https://globalfishingwatch.org/" xmlUrl="https://globalfishingwatch.org/feed/" category="news" language="en"/>
+    <outline text="Utah Geospatial Resource Center" title="Utah Geospatial Resource Center" type="rss" version="RSS" htmlUrl="https://gis.utah.gov/" xmlUrl="https://gis.utah.gov/rss.xml" category="news"/>
   </body>
 </opml>
