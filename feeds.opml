@@ -101,7 +101,7 @@
     <outline text="Open Geospatial Solutions" title="Open Geospatial Solutions" description="" type="rss" version="RSS" htmlUrl="https://www.youtube.com/channel/UC6V9oXSB3T1XSBsbqtYvKMg" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UC6V9oXSB3T1XSBsbqtYvKMg" category="video"/>
     <outline text="OpenStreetMap Blog" title="OpenStreetMap Blog" description="Supporting the OpenStreetMap project" type="rss" version="RSS" htmlUrl="https://blog.openstreetmap.org" xmlUrl="https://blog.openstreetmap.org/feed/" category="blog"/>
     <outline text="OpenStreetMap US" title="OpenStreetMap US" type="rss" version="RSS" htmlUrl="https://openstreetmap.us/news" xmlUrl="https://openstreetmap.us/news/feed.xml" defaultImageUrl="https://d2r0txsugik6oi.cloudfront.net/neon/resource/openstreetmap/images/header.gif" category="blog"/>
-    <outline text="OSGeo" title="OSGeo" description="" type="rss" version="RSS" htmlUrl="https://www.osgeo.org/" xmlUrl="https://www.osgeo.org/feed/" category="news"/>
+    <outline text="OSGeo" title="OSGeo" description="" type="rss" version="RSS" htmlUrl="https://www.osgeo.org/" xmlUrl="https://www.osgeo.org/foundation-news/feed/" category="news"/>
     <outline text="OSGeo US" title="OSGeo US" description="" type="rss" version="RSS" htmlUrl="https://us19.campaign-archive.com/feed?u=8635900ee697ecbb8a595f92d&amp;id=3a908f07c0" xmlUrl="https://us19.campaign-archive.com/feed?u=8635900ee697ecbb8a595f92d&amp;id=3a908f07c0" category="newsletter"/>
     <outline text="Oslandia" title="Oslandia" description="" type="rss" version="RSS" htmlUrl="https://oslandia.com" xmlUrl="https://oslandia.com/en/feed" category="vendor"/>
     <outline text="Overture Maps Foundation" title="Overture Maps Foundation" description="" type="rss" version="RSS" htmlUrl="https://overturemaps.org/feed/" xmlUrl="https://overturemaps.org/feed/" category="news"/>
@@ -111,7 +111,7 @@
     <outline text="PolicyMap" title="PolicyMap" type="rss" xmlUrl="https://www.policymap.com/resources/blog/feed" category="vendor"/>
     <outline text="PostGIS" title="PostGIS" description="" type="rss" version="RSS" htmlUrl="https://postgis.net/" xmlUrl="https://postgis.net/feed.xml" category="blog"/>
     <outline text="Project Geospatial" title="Project Geospatial" description="" type="rss" version="RSS" htmlUrl="https://projectgeospatial.org" xmlUrl="https://projectgeospatial.org/podcast-archive?format=rss" category="podcast"/>
-    <outline text="QGIS.org blog" title="QGIS.org blog" description="" type="rss" version="RSS" htmlUrl="https://blog.qgis.org/" xmlUrl="https://blog.qgis.org/feed/" category="blog"/>
+    <outline text="QGIS.org blog" title="QGIS.org blog" description="" type="rss" version="RSS" htmlUrl="https://blog.qgis.org/" xmlUrl="https://blog.qgis.org/index.xml" category="blog"/>
     <outline text="Radiant Earth" title="Radiant Earth" description="" type="rss" version="RSS" htmlUrl="https://www.radiant.earth" xmlUrl="https://radiant.earth/blog/index.xml" category="news"/>
     <outline text="Robin Wilson's Blog" title="Robin Wilson's Blog" description="" type="rss" version="RSS" htmlUrl="https://blog.rtwilson.com/feed/" xmlUrl="https://blog.rtwilson.com/feed/" category="blog"/>
     <outline text="Sanborn" title="Sanborn" type="rss" xmlUrl="https://sanborn.com/feed/" category="vendor"/>
@@ -163,7 +163,7 @@
     <outline text="Final Draft Mapping" title="Final Draft Mapping" description="" type="rss" version="RSS" htmlUrl="https://finaldraftmapping.com" xmlUrl="https://finaldraftmapping.com/feed/" category="blog"/>
     <outline text="Public Environmental Data Partners" title="Public Environmental Data Partners" description="" type="rss" version="RSS" htmlUrl="https://screening-tools.com/blog" xmlUrl="https://screening-tools.com/blog?format=rss" defaultImageUrl="https://images.squarespace-cdn.com/content/v1/6793060d1570ff20aceb1125/34fc6928-7459-49bf-a903-7da052287ba0/mark_tools.png?format=1500w" category="blog"/>
     <outline text="Latest vGIS News and Blogs" title="Latest vGIS News and Blogs" description="" type="rss" version="RSS" htmlUrl="https://www.vgis.io/ar-mr-vr-gis-vgis-team-blog-news-industry/" xmlUrl="https://www.vgis.io/ar-mr-vr-gis-vgis-team-blog-news-industry/feed/" category="vendor"/>
-    <outline text="CARTO Blog | Posts" title="CARTO Blog | Posts" description="" type="rss" version="RSS" htmlUrl="https://carto.com/blog/" xmlUrl="https://carto.com/blog/rss.xml" category="vendor"/>
+    <outline text="CARTO Blog | Posts" title="CARTO Blog | Posts" description="" type="rss" version="RSS" htmlUrl="https://carto.com/blog/" xmlUrl="https://carto.com/blog/index.xml" category="vendor"/>
     <outline text="Earth Observation News" title="Earth Observation News" description="" type="rss" version="RSS" htmlUrl="https://remote-sensing.org/" xmlUrl="https://remote-sensing.org/feed/" category="blog"/>
     <outline text="GeoAlert" title="GeoAlert" description="" type="rss" version="RSS" htmlUrl="https://geoalert.io" xmlUrl="https://medium.com/feed/@geoalert" category="vendor"/>
     <!--<outline type="rss" text="Felt Blog" title="Felt Blog" xmlUrl="https://felt.com/blog/rss.xml" htmlUrl="https://felt.com/blog"/> -->
