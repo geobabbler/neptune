@@ -21,7 +21,7 @@ const {
 } = require('./lib/aggregation-state');
 const { buildServiceMetadata } = require('./lib/service-metadata');
 const { prepareFeedViewItem } = require('./lib/feed-view');
-const { normalizeFeedTitle, prepareRssTitle } = require('./lib/feed-title');
+const { isMissingFeedTitle, normalizeFeedTitle, prepareRssTitle } = require('./lib/feed-title');
 const { deduplicateFeedItems } = require('./lib/unique-feed-items');
 const { getLatestBriefingLink } = require('./lib/briefing-link');
 const { extractBriefingTopics, formatBriefingDate, groupBriefingsByMonth } = require('./lib/briefing-preview');
@@ -159,27 +159,17 @@ const renderFeeds = async (rssFeed) => {
       imageUrl = extractImageFromHtml(description, itemLink);
     }
 
-    // Determine source:
-    // 1. Prefer <source> element from aggregated RSS
-    // 2. Fallback to OPML feed title based on link hostname
-    // 3. Last resort: "Unknown source"
-    let source = 'Unknown source';
-    if (item.source && Array.isArray(item.source) && item.source[0]) {
-      const srcNode = item.source[0];
-      if (typeof srcNode === 'string') {
-        source = srcNode;
-      } else if (srcNode._) {
-        source = srcNode._;
-      }
-    } else if (item.link && item.link[0]) {
-      try {
-        const linkUrl = new URL(item.link[0]);
-        const host = linkUrl.hostname;
-        if (host && byHost.has(host)) {
-          source = byHost.get(host);
+    const sourceNode = item.source?.[0];
+    const source = typeof sourceNode === 'string' ? sourceNode : sourceNode?._;
+    let fallbackSource;
+    if (isMissingFeedTitle(source)) {
+      for (const url of [sourceNode?.$?.url, itemLink]) {
+        if (typeof url !== 'string' || !URL.canParse(url)) continue;
+        const host = new URL(url).hostname;
+        if (byHost.has(host)) {
+          fallbackSource = byHost.get(host);
+          break;
         }
-      } catch (e) {
-        // If link is not a valid absolute URL, keep existing source value
       }
     }
     
@@ -189,6 +179,7 @@ const renderFeeds = async (rssFeed) => {
       link: itemLink,
       pubDate: item.pubDate ? item.pubDate[0] : null,
       source,
+      fallbackSource,
       author: item.author ? item.author[0] :
         item['dc:creator'] ? item['dc:creator'][0] : null,
       imageUrl: imageUrl || null
@@ -304,6 +295,7 @@ const aggregateFeeds = async (useCache = true, lastRefreshTime = null) => {
               const feedInfo = extractFeedItems(parsedFeed, {
                 baseUrl: url,
                 monthsBack: CONFIG.FEED_MONTHS_BACK,
+                fallbackTitle: feed.title,
               });
 
               if (feedInfo && feedInfo.items.length > 0) {
