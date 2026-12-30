@@ -13,7 +13,7 @@ This project aggregates and processes RSS/Atom feeds listed in an OPML file and 
 cd neptune
 ```
 
-2. Install dependencies:
+2. Install all dependencies:
 ```
 npm install
 ```
